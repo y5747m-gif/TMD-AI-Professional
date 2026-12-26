@@ -1,0 +1,180 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+    id 'kotlin-kapt'
+}
+
+android {
+    namespace 'com.handmotion.ai'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.handmotion.ai"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    signingConfigs {
+        // Release signing is configured from keystore.properties (git-ignored).
+        // See README.md. Without that file, release is signed with the debug key.
+        if (file("${rootDir}/keystore.properties").exists()) {
+            def props = new Properties()
+            props.load(new FileInputStream("${rootDir}/keystore.properties"))
+            release {
+                storeFile file(props['STORE_FILE'])
+                storePassword props['STORE_PASSWORD']
+                keyAlias props['KEY_ALIAS']
+                keyPassword props['KEY_PASSWORD']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Same applicationId as debug, so an update can keep handmotion.db.
+            // Without keystore.properties the release APK is signed with the debug
+            // key so it can be installed on a device. Use a real upload key before
+            // distributing outside your own devices, and keep that key for updates.
+            if (file("${rootDir}/keystore.properties").exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+        freeCompilerArgs += [
+                '-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi',
+                '-opt-in=androidx.camera.core.ExperimentalGetImage',
+                '-opt-in=com.google.mediapipe.framework.image.MediaImageBuilder',
+        ]
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.14'
+    }
+
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+            pickFirsts += ['META-INF/INDEX.LIST', 'META-INF/DEPENDENCIES']
+        }
+        jniLibs {
+            pickFirsts += [
+                    'lib/armeabi-v7a/libc++_shared.so',
+                    'lib/arm64-v8a/libc++_shared.so',
+                    'lib/x86/libc++_shared.so',
+                    'lib/x86_64/libc++_shared.so'
+            ]
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    sourceSets {
+        // The hand_landmarker.task model is fetched into app/src/main/assets.
+        debug.assets.srcDirs += 'src/main/assets'
+        release.assets.srcDirs += 'src/main/assets'
+    }
+}
+
+dependencies {
+    // ---- AndroidX core ----
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-service:2.7.0'
+    implementation 'androidx.activity:activity-compose:1.9.0'
+    // ---- Jetpack Compose ----
+    def composeBom = '2024.03.00'
+    implementation platform("androidx.compose:compose-bom:$composeBom")
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.navigation:navigation-compose:2.7.7'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.7.0'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+
+    // ---- CameraX ----
+    def camerax = '1.3.1'
+    implementation "androidx.camera:camera-core:$camerax"
+    implementation "androidx.camera:camera-camera2:$camerax"
+    implementation "androidx.camera:camera-lifecycle:$camerax"
+    implementation "androidx.camera:camera-video:$camerax"
+    implementation "androidx.camera:camera-view:$camerax"
+
+    // ---- MediaPipe Tasks Vision (offline hand landmarking) ----
+    implementation 'com.google.mediapipe:tasks-vision:0.10.14'
+
+    // ---- Room (persistent gesture database) ----
+    def room = '2.6.1'
+    implementation "androidx.room:room-runtime:$room"
+    implementation "androidx.room:room-ktx:$room"
+    kapt "androidx.room:room-compiler:$room"
+
+
+    // ---- Coroutines ----
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // ---- Serialization (gesture export / import) ----
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3'
+
+    // ---- Testing ----
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation platform("androidx.compose:compose-bom:$composeBom")
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+}
+
+kapt {
+    correctErrorTypes true
+}
+
+// Refuse to package an APK that cannot recognise hands. The model is fetched
+// by scripts/fetch_models.sh and is not downloaded at runtime.
+tasks.configureEach { task ->
+    if (task.name == "mergeDebugAssets" || task.name == "mergeReleaseAssets") {
+        task.doFirst {
+            def model = file("src/main/assets/hand_landmarker.task")
+            if (!model.exists() || model.length() < 1000) {
+                throw new GradleException(
+                        "Missing app/src/main/assets/hand_landmarker.task. " +
+                        "From the android/ directory run: bash scripts/fetch_models.sh"
+                )
+            }
+        }
+    }
+}
