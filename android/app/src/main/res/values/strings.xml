@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">HandMotion AI</string>
+    <string name="accessibility_service_label">HandMotion AI Controls</string>
+    <string name="accessibility_service_description">Allows HandMotion AI to perform the actions you assigned to your own gestures (back, scroll, home, app launch, and more). No data leaves your device.</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Gesture Studio</string>
+    <string name="nav_library">My Gestures</string>
+    <string name="nav_sequences">Sequences</string>
+    <string name="nav_testing">Testing Lab</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Studio -->
+    <string name="studio_create">Create New Gesture</string>
+    <string name="studio_start_recording">Start Recording</string>
+    <string name="studio_stop_recording">Stop Recording</string>
+    <string name="studio_repeat">Repeat (3–5 times)</string>
+    <string name="studio_analyze">Analyze &amp; Train</string>
+    <string name="studio_preview">Recognition Preview</string>
+    <string name="studio_save">Save Gesture</string>
+    <string name="studio_no_camera">Camera unavailable. Grant the camera permission to record gestures.</string>
+    <string name="studio_no_hand">Perform your gesture in front of the camera…</string>
+
+    <!-- Actions -->
+    <string name="action_assign">Assign an Action</string>
+    <string name="action_launch_app">Launch App</string>
+    <string name="action_media">Play / Pause Media</string>
+    <string name="action_volume">Change Volume</string>
+    <string name="action_brightness">Adjust Brightness</string>
+    <string name="action_photo">Take Photo</string>
+    <string name="action_navigate">Navigate System</string>
+    <string name="action_scroll">Scroll</string>
+    <string name="action_back">Back</string>
+    <string name="action_settings">Open Settings</string>
+    <string name="action_accessibility">Accessibility Action</string>
+    <string name="action_sequence">Run Action Sequence</string>
+
+    <!-- Library -->
+    <string name="library_empty">You haven\'t created any gestures yet. Record your first one in the Studio.</string>
+    <string name="library_edit">Edit</string>
+    <string name="library_duplicate">Duplicate</string>
+    <string name="library_export">Export</string>
+    <string name="library_import">Import</string>
+    <string name="library_delete">Delete</string>
+    <string name="library_enabled">Enabled</string>
+    <string name="library_disabled">Disabled</string>
+
+    <!-- Testing -->
+    <string name="test_title">Testing Lab</string>
+    <string name="test_expected">Expected</string>
+    <string name="test_detected">Detected</string>
+    <string name="test_accuracy">Accuracy</string>
+    <string name="test_false">False detections</string>
+    <string name="test_latency">Latency</string>
+    <string name="test_run">Run Test</string>
+    <string name="test_note">Accuracy is measured on held-out test repetitions, never only on the training samples.</string>
+
+    <!-- Service -->
+    <string name="service_channel_name">Gesture Recognition</string>
+    <string name="service_channel_desc">Keeps HandMotion AI listening for your gestures.</string>
+    <string name="service_notification_title">HandMotion AI is listening</string>
+    <string name="service_notification_text">Your personal gestures are recognised on-device.</string>
+</resources>

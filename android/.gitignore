@@ -1,0 +1,39 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+build/
+app/build/
+
+# Local configuration (signing, SDK path) — NEVER commit.
+local.properties
+keystore.properties
+*.jks
+upload-keystore.jks
+
+# MediaPipe model binaries (fetched by scripts/fetch_models.sh).
+app/src/main/assets/*.task
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

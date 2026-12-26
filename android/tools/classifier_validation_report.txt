@@ -1,0 +1,21 @@
+[PASS] DTW of a sequence against itself is ~0 — distance=0.000000
+[PASS] banded DTW reaches the endpoint
+[PASS] same path is invariant to start position, scale, and frame count — distance=0.0000
+  trained swipe_right: threshold=0.446 from 4 templates
+  trained swipe_left: threshold=0.451 from 4 templates
+  trained swipe_up: threshold=0.389 from 4 templates
+  trained pinch: threshold=0.383 from 4 templates
+  trained fist: threshold=0.402 from 4 templates
+[PASS] accuracy is withheld when only training samples are available — accuracy=None
+[PASS] training samples mixed into evaluation are not counted as trials — correct=1 false=0 missed=0
+[PASS] held-out swipe_right is recognized as itself — 4/4 recognized, 0 false, 0 missed, accuracy=1.0
+[PASS] held-out swipe_left is recognized as itself — 4/4 recognized, 0 false, 0 missed, accuracy=1.0
+[PASS] held-out swipe_up is recognized as itself — 4/4 recognized, 0 false, 0 missed, accuracy=1.0
+[PASS] held-out pinch is recognized as itself — 4/4 recognized, 0 false, 0 missed, accuracy=1.0
+[PASS] held-out fist is recognized as itself — 4/4 recognized, 0 false, 0 missed, accuracy=1.0
+[PASS] overall held-out recognition stays class-separable — 20/20 recognized, 0 false detections
+[PASS] an untrained movement is rejected rather than forced into a class — nearest=swipe_left distance=1.401 threshold=0.451 confidence=0.00
+
+Official accuracy is the held-out figure above. It is not computed from training templates.
+A perfect held-out score on a small set is still not described as '100% accurate'.
+Failures: 0

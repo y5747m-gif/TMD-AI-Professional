@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="handmotion_primary">#3D5AFE</color>
+    <color name="handmotion_primary_dark">#0031CA</color>
+    <color name="handmotion_accent">#00E5FF</color>
+    <color name="handmotion_background">#0B0F1A</color>
+    <color name="handmotion_surface">#151B2B</color>
+    <color name="handmotion_error">#FF5252</color>
+    <color name="handmotion_success">#00E676</color>
+    <color name="ic_launcher_background">#0B0F1A</color>
+</resources>
